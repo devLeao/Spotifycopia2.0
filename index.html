@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spotify – Música para todos</title>
+    <link rel="icon" href="imagens/favicon.png" />
+
+    <!-- Bootstrap 4 (mantendo sua base atual) -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+      integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO"
+      crossorigin="anonymous"
+    />
+    <!-- Font Awesome 5 -->
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.3.1/css/all.css"
+      integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU"
+      crossorigin="anonymous"
+    />
+    <!-- Inter (substituta moderna à Circular do Spotify) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+
+    <!-- Estilos (inlined p/ preview). Se preferir, mova para css/estilo.css -->
+    <style>
+      :root{
+        --spotify-green:#1DB954;
+        --spotify-green-strong:#19a54b;
+        --text:#fff;
+        --muted:#b3b3b3;
+        --bg:#121212;
+        --card:#181818;
+        --card-hover:#242424;
+        --outline:#2a2a2a;
+        --gradient: radial-gradient(1200px 600px at 20% -20%, #23d16a33, transparent 60%),
+                    radial-gradient(900px 600px at 100% 0%, #7c25f822, transparent 60%),
+                    linear-gradient(0deg, #121212, #121212);
+      }
+      /* ===== Recursos: imagem encostando no fim da seção ===== */
+#servicos.section{
+  padding-bottom: 0;              /* remove o espaço inferior da seção */
+}
+
+#servicos .container{
+  padding-bottom: 0;              /* garante zero padding extra (só por segurança) */
+}
+
+#servicos .row{
+  align-items: stretch !important;/* estica as duas colunas até a mesma altura */
+}
+
+#servicos .col-lg-6.mb-4{         /* mata o margin-bottom da coluna da imagem */
+  margin-bottom: 0 !important;
+}
+
+#servicos .col-lg-6:first-child{
+  display: flex;                  /* permite a img ocupar 100% da altura da coluna */
+}
+
+#servicos .col-lg-6:first-child img{
+  display: block;                 /* evita gap de baseline */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;              /* preenche a coluna sem distorcer */
+  border-radius: 0;               /* encosta no limite inferior sem cantos */
+}
+      
+      html,body{height:100%}
+      body{background:var(--bg);color:var(--text);font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}
+      a{color:var(--text)} a:hover{color:var(--spotify-green)}
+
+      /* NAV */
+      .navbar{background:rgba(0,0,0,.7)}
+      .navbar .nav-link{color:#fff;font-weight:600}
+      .navbar .nav-link:hover{color:var(--spotify-green)}
+      .navbar .btn-login{border:1px solid var(--outline);border-radius:24px;padding:.4rem .9rem;margin-left:.25rem}
+
+      /* HERO */
+      #home{background:var(--gradient);padding:8rem 0 5rem}
+      .hero-title{font-weight:900;letter-spacing:-.02em;font-size:3rem}
+      .hero-sub{color:var(--muted);max-width:640px}
+      .btn-spotify{background:var(--spotify-green);color:#000;font-weight:700;border-radius:999px;padding:.8rem 1.6rem;border:0}
+      .btn-spotify:hover{background:var(--spotify-green-strong);color:#000}
+      .btn-outline{border:1px solid #fff;border-radius:999px;padding:.8rem 1.6rem}
+
+      /* SEÇÕES */
+      .section{padding:60px 0}
+      .section-title{font-weight:800;margin-bottom:10px}
+      .section-sub{color:var(--muted);margin-bottom:24px}
+      
+
+      /* GRID ESTILO SPOTIFY */
+      .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+      .tile{background:var(--card);border-radius:8px;overflow:hidden;transition:transform .2s, background .2s}
+      .tile:hover{transform:translateY(-4px);background:var(--card-hover)}
+      .tile-img{aspect-ratio:1/1;width:100%;object-fit:cover;background:#333}
+      .tile-body{padding:12px}
+      .tile-title{font-weight:700;margin:0 0 4px;font-size:.98rem}
+      .tile-meta{color:var(--muted);font-size:.86rem;margin:0}
+
+      /* PLANOS */
+      #planos{background:#000}
+      .pricing{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+      .price-card{background:var(--card);border:1px solid var(--outline);border-radius:12px;padding:20px}
+      .price-card:hover{background:var(--card-hover)}
+      .price-title{font-weight:800}
+      .price-value{font-size:1.6rem;font-weight:900}
+      .badge-tag{background:#2941ab;color:#a7b3ff;border-radius:4px;font-size:.75rem;padding:2px 6px;margin-bottom:8px;display:inline-block}
+
+      /* FOOTER */
+      footer{background:#000;padding:60px 0 40px}
+      .footer-title{text-transform:uppercase;color:#a7a7a7;font-size:.8rem;letter-spacing:.08em}
+      .footer-link{color:#fff;display:block;margin:.6rem 0}
+      .footer-link:hover{color:var(--spotify-green)}
+      .social a{display:inline-flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;background:#292929;margin-right:8px}
+      .social a:hover{background:#3a3a3a}
+
+      /* UTIL */
+      .muted{color:var(--muted)}
+
+      @media(min-width:992px){.hero-title{font-size:4rem}}
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-md fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#"><img src="imagens/spotify.svg" alt="Spotify" height="32"/></a>
+        <button class="navbar-toggler text-white" type="button" data-toggle="collapse" data-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ml-auto align-items-center">
+            <li class="nav-item"><a class="nav-link" href="#">Premium</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Ajuda</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Baixar</a></li>
+            <li class="nav-item d-none d-md-inline mx-3" aria-hidden="true"><span class="text-muted">|</span></li>
+            <li class="nav-item"><a class="nav-link" href="#">Inscrever-se</a></li>
+            <li class="nav-item"><a class="nav-link btn-login" href="#">Entrar</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="home" class="text-center">
+      <div class="container">
+        <h1 class="hero-title">Música para todos</h1>
+        <p class="hero-sub mx-auto mb-4">Ouça milhões de músicas e podcasts, descubra novos artistas e leve sua vibe para onde estiver.</p>
+        <div class="d-flex flex-wrap justify-content-center">
+          <a class="btn btn-spotify mr-2 mb-2" href="#planos">Experimente o Premium</a>
+          <a class="btn btn-outline mb-2" href="#descobrir">Aproveitar o Free</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- PLAYLISTS (grid profissional) -->
+    <section id="descobrir" class="section">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-3">
+          <div>
+            <h2 class="section-title mb-1">Feito para você</h2>
+            <p class="section-sub">Playlists e álbuns que combinam com seu treino, trabalho e descanso.</p>
+          </div>
+          <a href="#" class="muted">Mostrar tudo</a>
+        </div>
+
+        <div class="card-grid">
+          <!-- Item 1 -->
+          <article class="tile" role="button" tabindex="0">
+            <img class="tile-img" src="imagens/ret2.jpg" alt="Capa de playlist"/>
+            <div class="tile-body">
+              <h3 class="tile-title">As Mais Tocadas</h3>
+              <p class="tile-meta">Hits que não saem da sua cabeça</p>
+            </div>
+          </article>
+          <!-- Item 2 -->
+          <article class="tile" role="button" tabindex="0">
+            <img class="tile-img" src="imagens/album1.jpg" alt="Capa de álbum"/>
+            <div class="tile-body">
+              <h3 class="tile-title">Lançamentos BR</h3>
+              <p class="tile-meta">O melhor do rap nacional</p>
+            </div>
+          </article>
+          <!-- Item 3 -->
+          <article class="tile" role="button" tabindex="0">
+            <img class="tile-img" src="imagens/dam.jpg" alt="DAMN – Kendrick Lamar"/>
+            <div class="tile-body">
+              <h3 class="tile-title">DAMN.</h3>
+              <p class="tile-meta">Kendrick Lamar</p>
+            </div>
+          </article>
+          <!-- Item 4 -->
+          <article class="tile" role="button" tabindex="0">
+            <img class="tile-img" src="imagens/racionais2.jpg" alt="Racionais"/>
+            <div class="tile-body">
+              <h3 class="tile-title">Clássicos 2000</h3>
+              <p class="tile-meta">Racionais, 50 Cent e mais</p>
+            </div>
+          </article>
+          <!-- Item 5 -->
+          <article class="tile" role="button" tabindex="0">
+            <img class="tile-img" src="imagens/matue2.jpg" alt="Matue"/>
+            <div class="tile-body">
+              <h3 class="tile-title">Trap Hits</h3>
+              <p class="tile-meta">A cena em alta agora</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECURSOS (texto + imagens) -->
+    <section id="servicos" class="section" style="background:#0c0c0c">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <img class="img-fluid rounded" src="imagens/musica-removebg-preview.png" alt="Pessoa ouvindo música"/>
+          </div>
+          <div class="col-lg-6">
+            <h2 class="section-title">Recursos que fazem a diferença</h2>
+            <p class="section-sub">Simplicidade, personalização e qualidade de áudio.</p>
+            <div class="mb-3">
+              <h5 class="mb-1">Biblioteca ilimitada</h5>
+              <p class="muted mb-2">Milhões de músicas de todos os gêneros e épocas.</p>
+            </div>
+            <div class="mb-3">
+              <h5 class="mb-1">Playlists inteligentes</h5>
+              <p class="muted mb-2">Tecnologia + curadoria para cada momento do dia.</p>
+            </div>
+            <div>
+              <h5 class="mb-1">Lançamentos semanais</h5>
+              <p class="muted mb-0">Descubra o que acabou de sair e não perca nada.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section id="planos" class="section text-white">
+      <div class="container">
+        <h2 class="section-title">Escolha seu Premium</h2>
+        <p class="section-sub">Assinaturas que cabem no seu bolso.</p>
+        <div class="pricing">
+          <div class="price-card">
+            <span class="badge-tag">Mais popular</span>
+            <h3 class="price-title">Individual</h3>
+            <p class="muted">1 conta Premium</p>
+            <p class="price-value">R$ 19,90/mês</p>
+            <button class="btn btn-spotify btn-block">Assinar</button>
+          </div>
+          <div class="price-card">
+            <h3 class="price-title">Universitário</h3>
+            <p class="muted">Desconto para estudantes</p>
+            <p class="price-value">R$ 9,90/mês</p>
+            <button class="btn btn-spotify btn-block">Assinar</button>
+          </div>
+          <div class="price-card">
+            <h3 class="price-title">Dupla</h3>
+            <p class="muted">2 contas Premium</p>
+            <p class="price-value">R$ 24,90/mês</p>
+            <button class="btn btn-spotify btn-block">Assinar</button>
+          </div>
+          <div class="price-card">
+            <h3 class="price-title">Família</h3>
+            <p class="muted">Até 6 contas Premium</p>
+            <p class="price-value">R$ 34,90/mês</p>
+            <button class="btn btn-spotify btn-block">Assinar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-md-3 mb-4">
+            <img src="imagens/spotify.svg" alt="Spotify" height="28"/>
+          </div>
+          <div class="col-6 col-md-2 mb-4">
+            <div class="footer-title">Empresa</div>
+            <a class="footer-link" href="#">Sobre</a>
+            <a class="footer-link" href="#">Empregos</a>
+            <a class="footer-link" href="#">Imprensa</a>
+            <a class="footer-link" href="#">Novidades</a>
+          </div>
+          <div class="col-6 col-md-2 mb-4">
+            <div class="footer-title">Comunidades</div>
+            <a class="footer-link" href="#">Artistas</a>
+            <a class="footer-link" href="#">Desenvolvedores</a>
+            <a class="footer-link" href="#">Marcas</a>
+          </div>
+          <div class="col-6 col-md-2 mb-4">
+            <div class="footer-title">Links úteis</div>
+            <a class="footer-link" href="#">Ajuda</a>
+            <a class="footer-link" href="#">Presentes</a>
+            <a class="footer-link" href="#">Player da web</a>
+          </div>
+          <div class="col-6 col-md-3 mb-4">
+            <div class="footer-title">Siga</div>
+            <div class="social">
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            </div>
+          </div>
+        </div>
+        <hr class="border-secondary"/>
+        <div class="d-flex flex-wrap justify-content-between align-items-center">
+          <small class="muted">© 2025 Spotify Clone – para fins educacionais</small>
+          <div class="d-flex flex-wrap">
+            <a class="footer-link mr-3" href="#">Legal</a>
+            <a class="footer-link mr-3" href="#">Privacidade</a>
+            <a class="footer-link mr-3" href="#">Cookies</a>
+            <a class="footer-link" href="#">Anúncios</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts Bootstrap -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" crossorigin="anonymous"></script>
+  </body>
+</html>
